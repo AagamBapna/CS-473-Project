@@ -1,0 +1,11 @@
+setting,rmse,mae,pearson,under,over
+label=type wl=2 dim=128 epochs=10 min_count=5 map=isotonic,20.2869,15.8640,0.3428,95,79
+label=type wl=3 dim=64 epochs=20 min_count=5 map=isotonic,20.3218,15.8017,0.3330,96,78
+label=full wl=2 dim=64 epochs=20 min_count=5 map=isotonic,20.3616,15.7036,0.3245,96,78
+label=full wl=3 dim=64 epochs=20 min_count=5 map=isotonic,20.4554,15.7411,0.3150,96,78
+label=type wl=3 dim=64 epochs=20 min_count=1 map=isotonic,20.5524,16.0775,0.3088,96,78
+label=type wl=2 dim=64 epochs=20 min_count=1 map=isotonic,20.6172,16.2178,0.3125,95,79
+label=full wl=3 dim=64 epochs=20 min_count=1 map=isotonic,20.6679,16.0896,0.2955,96,78
+label=full wl=2 dim=64 epochs=20 min_count=1 map=isotonic,20.6804,16.1376,0.2932,95,79
+label=type wl=2 dim=64 epochs=20 min_count=5 map=isotonic,21.0907,16.2132,0.2747,95,79
+label=type wl=2 dim=64 epochs=20 min_count=1 map=linear,21.2446,16.2659,0.1903,100,74

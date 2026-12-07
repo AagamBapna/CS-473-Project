@@ -1,0 +1,2 @@
+setting,rmse,mae,pearson,under,over
+"SQL tokens, n-grams 1..1, sublinear_tf=True, idf docs=qr, map=isotonic",19.5248,14.8626,0.4189,91,83

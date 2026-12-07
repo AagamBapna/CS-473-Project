@@ -1,6 +1,14 @@
 # CS 473 Part 2 — Approach 6 (Open Approach)
 
-A learned regression on AST, clause and text features of the pair (q, r). No LLM, no network, no database access.
+A learned regression on AST, clause and text features of the pair (q, r), plus, in version 2, a comparison of what
+q and r return on the course database. No LLM, no network.
+
+> **Two versions.** Version 1 uses 88 AST, clause and text features and needs no database (CV RMSE 15.81).
+> **Version 2 is what `load_model` returns and what was submitted**: it adds 27 execution features and scores
+> **15.08** in CV and 17.08 on the leaderboard (test set). Version 1 is still in the submission and grades every
+> row for which the queries cannot be run. The section [Version 2](#version-2-execution-features) describes the
+> addition; the sections from [Version 1: method](#version-1-method) on describe version 1, and their tables
+> (design choices, robustness, underprediction, manipulation, cost) were measured on version 1.
 
 ## Files
 
@@ -8,14 +16,107 @@ A learned regression on AST, clause and text features of the pair (q, r). No LLM
 |---|---|
 | `../submission/approach6.py` | Grader entrypoint: `load_model()` and `predict()`, plus `explain()` |
 | `../submission/a6_features.py` | Feature extraction (helper module, must be in the ZIP) |
+| `../submission/a6_exec.py` | Version 2: runs q and r on the course database and compares the results (helper, must be in the ZIP) |
+| `../submission/weights/approach6x.json`, `approach6x_forest.npz` | Version 2 model (88 + 27 features) |
+| `../submission/weights/db/instacart_stu.db`, `spy.db` | The two course databases. **Not in git** (public repository): copy them there before building the ZIP |
+| `training/train_approach6x.py` | Version 2: execution features, cross-validation through the grader path, export |
 | `../submission/weights/approach6.json`, `approach6_forest.npz` | Fitted model as plain JSON and numpy arrays (250 kB), no pickled scikit-learn objects |
 | `training/` | Training, cross-validation, stress tests, model selection, figure |
 | `results/` | Tables, out-of-fold predictions, logs, figure |
 | `demo_approach6.py` | Grade and explain one pair without training (for the presentation demo) |
 
-The submitted files only import `numpy`, `sqlglot` and `rapidfuzz`, all in the grader environment.
+The submitted files only import `numpy`, `sqlglot`, `rapidfuzz` and Python's built-in `sqlite3`, all in the grader
+environment.
 
-## Method
+## Version 2: execution features
+
+**Idea.** A grader looks at what the student's query returns as well as how it is written. Two queries with the
+same AST distance to their repair can be very different in outcome: one returns the right rows with one extra
+column, the other returns nothing useful. The repair r is validated as correct, so the result of r is the
+expected output, and comparing the result of q with it measures how close the student got.
+
+**How.** `../submission/a6_exec.py` runs q and r with Python's built-in `sqlite3` on the two course databases,
+which are shipped in the submission under `weights/db/` (8.2 MB and 0.25 MB). The database is opened read-only
+and immutable, an authorizer allows only SELECT / read / function calls (no ATTACH, PRAGMA or writes),
+temporary storage is in memory, at most 20,000 rows are fetched, and a query is stopped after 120 million
+SQLite virtual-machine steps. The step limit is used instead of seconds so the features are the same on a slow
+and a fast machine; a wall-clock cap of 8 s per query and 220 s for all queries together is only a safety net.
+No subprocess, no network, no path outside the submission.
+
+| Features (27, `e_*`) | What they measure |
+|---|---|
+| `e_ok`, `e_err_syntax`, `e_err_name`, `e_timeout`, `e_empty_q` | does q run; syntax error; unknown or ambiguous name; step limit; empty result |
+| `e_same`, `e_same_order`, `e_same_unordered` | identical result; identical including row order; identical up to column order |
+| `e_col_recall`, `e_col_prec` (+ `_set`, `_soft` variants) | share of the correct result's columns that q returns, and share of q's columns that are correct; exact, ignoring duplicates, and best-match overlap |
+| `e_row_recall`, `e_row_prec`, `e_row_jacc`, `e_set_jacc`, `e_proj_recall`, `e_proj_prec` | share of correct rows returned and of returned rows that are correct; the last two after projecting on the matched columns |
+| `e_rows_ratio`, `e_rows_abs`, `e_rows_equal`, `e_rows_r`, `e_ncol_diff`, `e_ncol_extra`, `e_ncol_missing` | size of the result against the correct one |
+
+**Model.** Unchanged: the same ridge + random-forest blend, trained on the 88 features of version 1 plus these
+27 (`weights/approach6x.json`, `weights/approach6x_forest.npz`).
+
+**Fallback.** r runs within the limit for 172 of 174 training pairs. If the database file is missing, the
+question's database cannot be found, r does not run, or the wall-clock budget of 220 s is used up, the row is
+graded by version 1, which needs no database. The database is chosen by the file name in `db_instance_path`,
+then by homework number, then by trying each shipped database; the features are used only when r runs
+without error. Of those 172 pairs, q does not run for 21: 5 syntax errors, 11 unknown or ambiguous names,
+3 other errors and 2 that hit the step limit. Those rows keep `e_ok = 0` and the remaining features are
+imputed with training medians.
+
+### Results (shared folds, through `load_model` / `predict` on exported artifacts)
+
+| Method | RMSE | MAE | Pearson | Under | Over |
+|---|---|---|---|---|---|
+| **Approach 6 v2: + execution features** | **15.08** | 11.21 | 0.715 | 96 | 78 |
+| Approach 6 v1: no database | 15.81 | 12.24 | 0.681 | 93 | 81 |
+| Execution features only (same model) | 18.51 | | | | |
+
+Per-fold RMSE of v2: 16.4, 12.1, 13.1, 18.9, 13.9 (v1: 16.4, 13.5, 15.2, 18.9, 14.4).
+
+| Fold shuffle seed | 42 (shared) | 1 | 2 | 3 | 4 | 5 | mean |
+|---|---|---|---|---|---|---|---|
+| v1 RMSE | 15.81 | 16.27 | 16.63 | 15.88 | 16.73 | 16.13 | 16.24 |
+| v2 RMSE | 15.08 | 15.44 | 15.50 | 14.90 | 15.81 | 15.22 | 15.33 |
+
+Version 2 is better on every reshuffle, by 0.7 to 1.1 points, so the gain is not a fold artefact. On the
+leaderboard (test set, upload of December 7, 2026) version 2 scores 17.08, the team's Best RMSE; like every other
+method it is about 2 points worse there than in cross-validation. Version 1 was not uploaded in the same
+submission, so there is no like-for-like test-set number for it.
+
+| Slice | v1 RMSE | v2 RMSE |
+|---|---|---|
+| Homework 1 / 2 (Instacart) | 16.7 / 17.8 | 15.4 / 16.4 |
+| Homework 3 / 4 (Spy) | 16.2 / 12.0 | 16.3 / 11.7 |
+| Manual grade 40-60 (n = 16) | 21.7 | 17.8 |
+| Manual grade 90-100 (n = 49) | 13.3 | 12.2 |
+| Manual grade 0-40 (n = 15) | 31.5 | 32.2 |
+| Underpredicted by 10 points or more | 46 | 36 |
+
+`e_col_recall` correlates +0.49 with the grade, level with the best feature of version 1 (`t_recall`, the
+share of the repair's tokens already in q, +0.49) and ahead of the best AST feature (+0.43), while carrying
+different information. The lowest grades are still overpredicted by 27 points on average.
+
+**Is this allowed, and is it the "main basis"?** The handout says result-set differences should not be the
+main basis of the prediction, and the submission notes say not to depend on `db_instance_path` being readable.
+Version 2 does neither: it uses its own copy of the course databases (distributed to students with the
+project), and result sets are 27 of 115 features. On their own they score 18.51, worse than the AST edit
+script alone (15.97), and the model without them scores 15.81; they contribute the last 0.7 points. The
+handout's own example shows why they cannot be the main basis: `>` against `>=` changes many rows for a small
+mistake. The model sees the small AST edit next to the large row difference and weighs both.
+
+**Cost.** 92 s for 183 rows on the development machine (88 s of it running queries, almost all on the
+Instacart database), against 3 s for version 1. The grader allows 600 s per method.
+
+**Explainability.** `Approach6Exec.explain(row)` gives the same exact additive breakdown, with one more group,
+"query results (execution)". Statements such as "your query returns 2 of the 3 required columns" are easy
+for a student to verify, more so than an AST edit count. The caveat from the handout applies: equal results
+on one database instance do not prove a query correct, and a small mistake can change many rows.
+
+**Manipulation.** A student cannot see the database at grading time, and the execution features only reward
+returning the correct columns and rows, which is the goal of the exercise. Hard-coding the expected output
+(`SELECT 'MI6', 3 ...`) would score well on the execution features; a grader reviewing queries without a FROM
+clause, or a second database instance, defends against it.
+
+## Version 1: method
 
 **Idea.** Each similarity method (Approaches 1-5) reduces a pair to one number. The graders' explanations show that
 points are awarded per clause, separately for the outer and inner query, with penalties for extra joins and
@@ -50,14 +151,14 @@ from the token features. If feature extraction fails altogether, the mean traini
 **No test leakage.** Every fitted quantity (medians, scaling, ridge weights and strength, forest) is fitted on training
 folds only. Cross-validation runs through the exported artifacts and `load_model` / `predict`, the grader's own path.
 
-## Results (5-fold CV, the team's shared folds: `KFold(5, shuffle=True, random_state=42)` on CSV row order)
+## Version 1: results (5-fold CV, the team's shared folds: `KFold(5, shuffle=True, random_state=42)` on CSV row order)
 
 | Method | RMSE | MAE | Pearson | Under | Over |
 |---|---|---|---|---|---|
 | **Approach 6: ridge + forest blend** | **15.81** | 12.24 | 0.681 | 93 | 81 |
 | ridge only | 16.18 | 12.66 | 0.661 | 95 | 79 |
 | forest only | 16.15 | 12.50 | 0.660 | 95 | 79 |
-| Reference: always predict the mean training grade | 21.66 | 16.56 | n/a | 104 | 70 |
+| Reference: always predict the mean training grade | 21.65 | 16.56 | n/a | 104 | 70 |
 | Reference: 100 x character similarity, uncalibrated | 26.68 | 20.53 | 0.363 | 53 | 121 |
 
 Per-fold RMSE: 16.45, 13.51, 15.20, 18.88, 14.41 (mean 15.69, SD 2.09). Averaged over ten different reshuffles of the
@@ -185,7 +286,7 @@ the model unchanged (`training/explore_description.py`, `training/description_fe
 | Approach 6 (88 features, submitted) | **15.81** | 12.24 | 0.681 | 16.46 |
 | Approach 6 + 7 description features | 15.94 | 12.35 | 0.674 | 16.59 |
 | Description features only | 20.30 | 15.60 | 0.328 | 20.71 |
-| Reference: mean training grade | 21.66 | 16.56 | n/a | 21.62 |
+| Reference: mean training grade | 21.65 | 16.56 | n/a | 21.62 |
 
 **Finding.** The description features did not help. Adding them made RMSE slightly worse on the shared folds and on
 every one of ten reshuffles, so they are not in the submitted model. On their own they beat the mean-grade reference
@@ -211,8 +312,9 @@ model could not rely on this column without a fallback.
 
 ### Cost
 
-Training takes about 3 seconds on a laptop CPU. Loading the model takes 3 ms and prediction about 6 ms per pair. A pair
-with 9,000 tokens takes about 0.3 s.
+Version 1: training takes about 3 seconds on a laptop CPU. Loading the model takes 3 ms and prediction about 6 ms per
+pair. A pair with 9,000 tokens takes about 0.3 s. Version 2 adds the time to run the queries, about 0.5 s per pair
+on average (see [Version 2](#version-2-execution-features)).
 
 ## Reproduce
 
@@ -221,10 +323,13 @@ this repository: put `training_data_Part2.csv` in `part2/data/` or set `CS473_PA
 
 ```bash
 python approach6/training/cv_approach6.py        # CV through the grader path, ablations, robustness -> approach6/results/
-python approach6/training/train_approach6.py     # fit on all 174 pairs -> submission/weights/
+python approach6/training/train_approach6.py     # version 1: fit on all 174 pairs -> submission/weights/approach6.*
+python approach6/training/train_approach6x.py    # version 2: execution features, CV through the grader path on six
+                                                 # fold shuffles, fit on all pairs -> submission/weights/approach6x.*
+                                                 # (about 4 minutes; needs the databases in submission/weights/db/)
 python approach6/training/stress_approach6.py    # edge cases, invariances, manipulation, cost
 python approach6/training/plot_approach6.py      # approach6/results/approach6_figure.png
-python approach6/demo_approach6.py --id 1        # grade and explain one pair
+python approach6/demo_approach6.py --id 1        # grade and explain one pair (version 2 when the databases are present)
 ```
 
 `training/explore_models.py` and `training/explore_refine.py` are the model-selection runs.

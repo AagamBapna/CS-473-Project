@@ -4,7 +4,8 @@
 
 Everything in part2/submission/ goes to the ZIP root (entrypoints, helper modules, weights/), except
 caches and OS files. A complete submission needs approach1_option1.py, approach1_option2.py,
-approach6.py and at least two of approach2.py .. approach5.py.
+approach6.py and at least two of approach2.py .. approach5.py. Approach 6 version 2 also needs the two course
+databases in part2/submission/weights/db/ (ignored by git); the script warns when they are missing.
 """
 import sys
 import zipfile
@@ -29,6 +30,12 @@ for n in REQUIRED:
     print(f"  {'ok     ' if n in names else 'MISSING'}  {n}  (required)")
 have = [n for n in BASELINES if n in names]
 print(f"  {'ok     ' if len(have) >= 2 else 'MISSING'}  baselines present: {', '.join(have) or 'none'}  (need 2 of approach2..5)")
+missing_db = [n for n in ("weights/db/instacart_stu.db", "weights/db/spy.db") if n not in names]
+if missing_db:
+    print(f"  WARNING  {', '.join(missing_db)} not in the ZIP: Approach 6 will grade every row with version 1 "
+          "(no execution features). Copy the course databases into part2/submission/weights/db/ (see part2/README.md).")
+else:
+    print("  ok       course databases for Approach 6 version 2 are in weights/db/")
 if "credentials.py" in names:
     print("  note: credentials.py is in the ZIP (only needed if approach6 calls the GenAI API). Never commit it.")
 complete = all(n in names for n in REQUIRED) and len(have) >= 2

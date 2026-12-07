@@ -15,7 +15,7 @@ No LLM, no network, no database access.
 | `../submission/weights/approach1_option{1,2,3}.json` | Fitted numbers, plain JSON (1 kB, 16 kB, 1 kB) |
 | `training/cv_approach1.py` | Cross-validates every setting on the shared folds, picks the best per option, refits on all data and writes the weights |
 | `training/a1_core.py` | Fitting code (mappings, IDF, rubric solver) and the APTED alternative |
-| `results/` | `approach1_grid.csv` (all 166 settings), `approach1_cross_validation.csv` (chosen settings), `approach1_predictions.csv` (out-of-fold), `approach1_folds.csv` (per-fold RMSE) |
+| `results/` | `approach1_grid.csv` (all 166 settings and the mean-grade reference), `approach1_cross_validation.csv` (chosen settings), `approach1_predictions.csv` (out-of-fold), `approach1_folds.csv` (per-fold RMSE) |
 
 Re-run everything (about 15 s): `python part2/approach1/training/cv_approach1.py` (needs `part2/data/training_data_Part2.csv`).
 
@@ -90,12 +90,16 @@ Every output is a finite float clipped to [0, 100].
 
 ## Results (5-fold CV, shared folds `part2/folds.csv`)
 
-| Method | RMSE | MAE | Pearson | Under | Over |
-|---|---|---|---|---|---|
-| **Option A**: sqlglot.diff, unit costs, isotonic map | 19.58 | 15.05 | 0.414 | 99 | 75 |
-| **Option B**: IDF-weighted sqlglot.diff, isotonic map | 19.36 | 14.75 | 0.435 | 96 | 78 |
-| **Option C**: learned rubric per kind of edit | **17.30** | 13.77 | 0.592 | 98 | 76 |
-| Reference: always predict the mean training grade | 21.65 | 16.56 | n/a | 104 | 70 |
+| Method | CV RMSE | MAE | Pearson | Under | Over | Leaderboard RMSE (test set) |
+|---|---|---|---|---|---|---|
+| **Option A**: sqlglot.diff, unit costs, isotonic map | 19.58 | 15.05 | 0.414 | 99 | 75 | 21.27 |
+| **Option B**: IDF-weighted sqlglot.diff, isotonic map | 19.36 | 14.75 | 0.435 | 96 | 78 | 21.31 |
+| **Option C**: learned rubric per kind of edit | **17.30** | 13.77 | 0.592 | 98 | 76 | **19.47** |
+| Reference: always predict the mean training grade | 21.65 | 16.56 | n/a | 104 | 70 | |
+
+The leaderboard column is the team's upload of December 7, 2026. All three options score about 2 points worse on the
+test set than in cross-validation. Option C keeps its lead of about 2 points; A and B are level there (21.27 and
+21.31), which fits the reading below that the IDF gain is within noise.
 
 Per-fold RMSE (fold 1-5): A 20.0 / 18.2 / 18.3 / 22.3 / 18.8; B 19.9 / 18.7 / 17.6 / 21.8 / 18.4;
 C 16.7 / 15.5 / 16.9 / 20.6 / 16.3; mean reference 24.7 / 17.2 / 20.5 / 24.6 / 20.2. C beats A and B on every fold.

@@ -1,0 +1,2 @@
+setting,rmse,mae,pearson,under,over
+label=type wl=2 dim=128 epochs=10 min_count=5 map=isotonic,20.2869,15.8640,0.3428,95,79

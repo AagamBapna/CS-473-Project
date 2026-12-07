@@ -1,0 +1,13 @@
+# Course material is not redistributed: this repository is public.
+data/
+submission/weights/db/
+# Caches and build outputs
+approach1/cache_analyses.pkl
+approach4/embeddings_cache/
+submission.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.part2-validation/
+# Secrets
+credentials.py

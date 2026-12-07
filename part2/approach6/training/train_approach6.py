@@ -14,11 +14,11 @@ PARAMS = {"w_ridge": 0.5, "alphas": [float(a) for a in np.logspace(-1, 4, 26)],
           "n_trees": 500, "min_samples_leaf": 3, "max_features": 0.33, "seed": 0}
 
 
-def fit_export(df, out, params=None, features=None, check=True, extra=None):
+def fit_export(df, out, params=None, features=None, check=True, extra=None, frame=None, name="approach6"):
     """Fit on the labeled frame df (columns of training_data_Part2.csv) and write the artifacts to out."""
     p = {**PARAMS, **(params or {})}
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    F = feature_frame(df)
+    F = feature_frame(df) if frame is None else frame       # frame: precomputed features (version 2 adds execution features)
     y = df.manual_grade.values.astype(float)
     names = [c for c in F.columns if F[c].nunique(dropna=True) > 1]        # drop constants (training only)
     if features is not None:
@@ -36,7 +36,7 @@ def fit_export(df, out, params=None, features=None, check=True, extra=None):
         t = est.tree_
         L.append(np.where(t.children_left >= 0, t.children_left + off, -1)); R.append(np.where(t.children_right >= 0, t.children_right + off, -1))
         Fe.append(np.maximum(t.feature, 0)); T.append(t.threshold); V.append(t.value[:, 0, 0]); roots.append(off); off += t.node_count
-    np.savez_compressed(out / "approach6_forest.npz", left=np.concatenate(L).astype(np.int32), right=np.concatenate(R).astype(np.int32),
+    np.savez_compressed(out / f"{name}_forest.npz", left=np.concatenate(L).astype(np.int32), right=np.concatenate(R).astype(np.int32),
                         feature=np.concatenate(Fe).astype(np.int32), threshold=np.concatenate(T).astype(np.float64),
                         value=np.concatenate(V).astype(np.float64), roots=np.array(roots, np.int32))
     meta = {"features": names, "median": med.tolist(), "mean": mean.tolist(), "scale": scale.tolist(),
@@ -45,10 +45,10 @@ def fit_export(df, out, params=None, features=None, check=True, extra=None):
             "forest": {k: p[k] for k in ("n_trees", "min_samples_leaf", "max_features", "seed")},
             "versions": {"sqlglot": __import__("sqlglot").__version__, "sklearn": __import__("sklearn").__version__}}
     meta.update(extra or {})
-    (out / "approach6.json").write_text(json.dumps(meta, indent=1))
+    (out / f"{name}.json").write_text(json.dumps(meta, indent=1))
     if check:    # the exported numpy model must reproduce scikit-learn exactly
         import approach6
-        m = approach6.Approach6Model(out)
+        m = approach6.Approach6Model(out, name)
         e1 = np.abs(m.ridge(X) - ridge.predict((X - mean) / scale)).max(); e2 = np.abs(m.forest(X) - rf.predict(X)).max()
         fp, fc = m.forest(X[:20], contributions=True)
         e3 = np.abs(np.mean(m.val[m.roots]) + fc.sum(1) - fp).max()
