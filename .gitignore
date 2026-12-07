@@ -1,0 +1,27 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.part1-venv/
+.part2-venv/
+
+# Course data and staff packages (not redistributed: this repository is public)
+part2/data/
+training_data_Part2.csv
+training_dataset*.csv
+local_environment/
+demo_submission/
+local_assets/
+.part2-validation/
+
+# Secrets
+credentials.py
+
+# Build outputs
+*.zip
