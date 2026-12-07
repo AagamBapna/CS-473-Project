@@ -167,6 +167,48 @@ Defences: require the repair to be minimal and validated, strip constant predica
 grader review answers with unusually long queries. Submitting r equal to q would score 86 on average, but such an r
 fails the correctness validation the workflow requires.
 
+### Extra credit: the description of the student's query
+
+The updated course CSV adds `student_query_description`, an LLM-written description of what the student's query does.
+The idea, after the SQL-to-text back-translation check of GBV-SQL, is to compare it with the instructor's question
+prompt: if the description does not say what the question asks for, the student answered a different question.
+
+**What we tried.** Seven features comparing the two texts after lower-casing, removing stop words and stripping plural
+endings: an IDF-weighted bag-of-words cosine, the IDF-weighted share of the question's words found in the description
+and the reverse, word-set Jaccard overlap, the share of the question's numeric constants that appear in the
+description, a character-level similarity of the two word sets, and the log ratio of their lengths. The IDF is fitted
+on the prompts and descriptions of the training folds only. The features were added to Approach 6's 88 features with
+the model unchanged (`training/explore_description.py`, `training/description_features.py`).
+
+| Features | RMSE (shared folds) | MAE | Pearson | RMSE over 10 reshuffles |
+|---|---|---|---|---|
+| Approach 6 (88 features, submitted) | **15.81** | 12.24 | 0.681 | 16.46 |
+| Approach 6 + 7 description features | 15.94 | 12.35 | 0.674 | 16.59 |
+| Description features only | 20.30 | 15.60 | 0.328 | 20.71 |
+| Reference: mean training grade | 21.66 | 16.56 | n/a | 21.62 |
+
+**Finding.** The description features did not help. Adding them made RMSE slightly worse on the shared folds and on
+every one of ten reshuffles, so they are not in the submitted model. On their own they beat the mean-grade reference
+by 1.4 RMSE, and most of that comes from the length ratio, which mirrors query length. Each overlap feature correlates
+with the manual grade at 0.07 or less.
+
+**Why.** Three reasons, visible in the data:
+
+- More than half of the descriptions (94 of 174) are literal verbalisations of the SQL ("agent ID from X, matched with
+  languages where language ID from l equals ..."), not statements of intent. Their overlap with the question's wording
+  is low whether the query is nearly right or badly wrong.
+- A wrong query usually still talks about the right tables and columns. The mistake is in one operator, aggregate or
+  join, which changes one or two words of a 100-word description.
+- Word overlap cannot see meaning. "Add up the order IDs" versus "count the orders" is the whole error in training
+  pair 1, and the two share almost no decisive words.
+
+**What would be worth trying next.** Comparing the two texts with a sentence-embedding model or asking an LLM whether
+the description satisfies the question, and generating a description of the repaired query r as well, so that the two
+descriptions can be compared with each other instead of with the question.
+
+The course checker distributed with the starter package passes only seven fixed columns to `predict()`, so a submitted
+model could not rely on this column without a fallback.
+
 ### Cost
 
 Training takes about 3 seconds on a laptop CPU. Loading the model takes 3 ms and prediction about 6 ms per pair. A pair
@@ -186,3 +228,5 @@ python approach6/demo_approach6.py --id 1        # grade and explain one pair
 ```
 
 `training/explore_models.py` and `training/explore_refine.py` are the model-selection runs.
+`training/explore_description.py` is the extra-credit experiment with the description column (needs the updated
+course CSV with `student_query_description`).

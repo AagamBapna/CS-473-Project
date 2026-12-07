@@ -8,12 +8,14 @@ Leaderboard metric: RMSE over all evaluation pairs (lower is better).
 ```text
 part2/
 ├── submission/              exactly what goes into the Gradescope ZIP (ZIP root = this folder)
+│   ├── approach4.py             dense embedding similarity entrypoint
 │   ├── approach6.py             Open Approach entrypoint
 │   ├── a6_features.py           helper module for Approach 6
 │   └── weights/                 saved artifacts of every approach
 ├── make_submission_zip.py   builds submission.zip and says whether it is complete
 ├── folds.csv                shared 5-fold assignment (training id -> fold), use it for every approach
 ├── approach2/               Approach 2 (text edit distance): notebook and results
+├── approach4/               Approach 4 (dense embedding similarity): cross-validation script and results
 └── approach6/               Approach 6: README, training code, results, demo
 ```
 
@@ -24,11 +26,13 @@ part2/
 | `approach1_option1.py` | AST edit distance, library diff (Option A) | Required | Not in the repo yet |
 | `approach1_option2.py` | IDF-weighted AST edits (Option B) | Required | Not in the repo yet |
 | `approach2.py` | Text edit distance | Two of 2-5 | Notebook in `approach2/`; not yet in the grader format |
-| `approach3.py` / `approach4.py` / `approach5.py` | TF-IDF / dense embeddings / Graph2Vec | Two of 2-5 | Not in the repo yet |
+| `approach4.py` | Dense embedding similarity (MiniLM, linear mapping to a grade) | Two of 2-5 | **Done**, in `submission/`. CV RMSE 18.98 |
+| `approach3.py` / `approach5.py` | TF-IDF / Graph2Vec | Two of 2-5 | Not in the repo |
 | `approach6.py` | Open Approach: learned regression on AST, clause and text features | Required | **Done**, in `submission/`. CV RMSE 15.81 |
 
 A submission is complete (`Valid submission = 1` on the leaderboard, and eligible for extra credit) only when both
-Approach 1 options, two of Approaches 2-5, and Approach 6 all run successfully.
+Approach 1 options, two of Approaches 2-5, and Approach 6 all run successfully. Still needed: both Approach 1 options
+and one more baseline (Approach 2 converted to `approach2.py` is the shortest path).
 
 ## Adding an approach to the submission
 
@@ -62,7 +66,8 @@ day are allowed.
   learned on the training folds only.
 - **Metrics per approach.** RMSE, MAE, Pearson correlation, and the number of under- and overpredictions.
 - **Data.** The course CSV `training_data_Part2.csv` is not committed, because this repository is public. Put it in
-  `part2/data/` (ignored by git).
+  `part2/data/` (ignored by git). Use the updated file with the tenth column `student_query_description`; its other
+  nine columns are identical to the first release.
 - **Environment.** Python 3.12 with the grader's versions: numpy 1.26.4, scipy 1.12.0, scikit-learn 1.6.1,
   pandas 2.2.3, sqlglot 26.16.4, rapidfuzz 3.13.0. Use `local_environment/create_environment.py` for the full set.
 - **Secrets.** Never commit `credentials.py`.
@@ -73,8 +78,14 @@ day are allowed.
 |---|---|---|---|---|---|
 | 2: text edit distance, character level, `100 x (1 - distance / max length)` | 26.68 | 20.53 | 0.363 | 53 | 121 |
 | 2: text edit distance, token level | 27.32 | 20.79 | 0.363 | 56 | 118 |
+| 4: dense embedding similarity (all-MiniLM-L6-v2), linear mapping to a grade | 18.98 | 14.96 | 0.468 | 97 | 77 |
 | 6: learned regression on AST, clause and text features | **15.81** | 12.24 | 0.681 | 93 | 81 |
 | Reference: always predict the mean training grade | 21.66 | 16.56 | n/a | 104 | 70 |
 
 Details for Approach 6, including ablations, robustness, explainability and manipulation tests, are in
 [`approach6/README.md`](approach6/README.md).
+
+**Extra-credit experiment (description of the student's query).** Tried inside Approach 6: seven features comparing
+the LLM-written `student_query_description` with the question prompt. They did not improve RMSE (15.94 with, 15.81
+without), so the submitted model does not use them. Method, numbers and discussion are in
+[`approach6/README.md`](approach6/README.md#extra-credit-the-description-of-the-students-query).

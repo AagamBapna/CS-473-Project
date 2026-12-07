@@ -30,6 +30,9 @@ def shared_folds(n, seed=42):
     return fold
 
 
+DESC = "student_query_description"       # optional column of the updated course CSV; not used by the submitted model
+
+
 def rows(df):
     return [{"id": str(r.id), "hw_num": str(r.hw_num), "question_number": str(r.question_number),
              "question_prompt": r.question_prompt, "q": r.q, "r": r.r, "db_instance_path": r.db_instance_path,
