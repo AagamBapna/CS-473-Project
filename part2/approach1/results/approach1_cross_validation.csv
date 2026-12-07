@@ -1,0 +1,5 @@
+option,setting,rmse,mae,pearson,under,over
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=r map=isotonic,19.5752,15.0489,0.4139,99,75
+B,root_match=True scheme=type docs=r w_mov=0.5 norm=sum map=isotonic,19.3633,14.7534,0.4353,96,78
+C,root_match=True nested=True denom=q idf=None docs=r lam=10.0,17.3008,13.7725,0.5920,98,76
+ref,always predict the mean training grade,21.6548,16.5642,-0.1778,104,70

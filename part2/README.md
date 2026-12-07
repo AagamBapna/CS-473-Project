@@ -8,12 +8,17 @@ Leaderboard metric: RMSE over all evaluation pairs (lower is better).
 ```text
 part2/
 ├── submission/              exactly what goes into the Gradescope ZIP (ZIP root = this folder)
+│   ├── approach1_option1.py     AST edit distance, Option A (library diff) entrypoint
+│   ├── approach1_option2.py     AST edit distance, Option B (IDF-weighted) entrypoint
+│   ├── approach1_option3.py     AST edit distance, Option C (learned rubric, optional) entrypoint
+│   ├── a1_ast.py, a1_model.py   helper modules for Approach 1
 │   ├── approach4.py             dense embedding similarity entrypoint
 │   ├── approach6.py             Open Approach entrypoint
 │   ├── a6_features.py           helper module for Approach 6
 │   └── weights/                 saved artifacts of every approach
 ├── make_submission_zip.py   builds submission.zip and says whether it is complete
 ├── folds.csv                shared 5-fold assignment (training id -> fold), use it for every approach
+├── approach1/               Approach 1 (AST edit distance, options A/B/C): README, training/CV code, results
 ├── approach2/               Approach 2 (text edit distance): notebook and results
 ├── approach4/               Approach 4 (dense embedding similarity): cross-validation script and results
 └── approach6/               Approach 6: README, training code, results, demo
@@ -23,16 +28,17 @@ part2/
 
 | Gradescope file | Method | Required? | Status |
 |---|---|---|---|
-| `approach1_option1.py` | AST edit distance, library diff (Option A) | Required | Not in the repo yet |
-| `approach1_option2.py` | IDF-weighted AST edits (Option B) | Required | Not in the repo yet |
+| `approach1_option1.py` | AST edit distance, library diff (Option A) | Required | **Done**, in `submission/`. CV RMSE 19.58 |
+| `approach1_option2.py` | IDF-weighted AST edits (Option B) | Required | **Done**, in `submission/`. CV RMSE 19.36 |
+| `approach1_option3.py` | Learned rubric-weighted AST edits (Option C) | Optional | **Done**, in `submission/`. CV RMSE 17.30 |
 | `approach2.py` | Text edit distance | Two of 2-5 | Notebook in `approach2/`; not yet in the grader format |
 | `approach4.py` | Dense embedding similarity (MiniLM, linear mapping to a grade) | Two of 2-5 | **Done**, in `submission/`. CV RMSE 18.98 |
 | `approach3.py` / `approach5.py` | TF-IDF / Graph2Vec | Two of 2-5 | Not in the repo |
 | `approach6.py` | Open Approach: learned regression on AST, clause and text features | Required | **Done**, in `submission/`. CV RMSE 15.81 |
 
 A submission is complete (`Valid submission = 1` on the leaderboard, and eligible for extra credit) only when both
-Approach 1 options, two of Approaches 2-5, and Approach 6 all run successfully. Still needed: both Approach 1 options
-and one more baseline (Approach 2 converted to `approach2.py` is the shortest path).
+Approach 1 options, two of Approaches 2-5, and Approach 6 all run successfully. Still needed: one more
+baseline (Approach 2 converted to `approach2.py` is the shortest path).
 
 ## Adding an approach to the submission
 
@@ -76,13 +82,16 @@ day are allowed.
 
 | Approach | RMSE | MAE | Pearson | Under | Over |
 |---|---|---|---|---|---|
+| 1A: AST edit distance, sqlglot.diff unit costs, isotonic mapping | 19.58 | 15.05 | 0.414 | 99 | 75 |
+| 1B: IDF-weighted AST edits, isotonic mapping | 19.36 | 14.75 | 0.435 | 96 | 78 |
+| 1C: AST edits with a learned rubric (points per kind of edit) | 17.30 | 13.77 | 0.592 | 98 | 76 |
 | 2: text edit distance, character level, `100 x (1 - distance / max length)` | 26.68 | 20.53 | 0.363 | 53 | 121 |
 | 2: text edit distance, token level | 27.32 | 20.79 | 0.363 | 56 | 118 |
 | 4: dense embedding similarity (all-MiniLM-L6-v2), linear mapping to a grade | 18.98 | 14.96 | 0.468 | 97 | 77 |
 | 6: learned regression on AST, clause and text features | **15.81** | 12.24 | 0.681 | 93 | 81 |
 | Reference: always predict the mean training grade | 21.66 | 16.56 | n/a | 104 | 70 |
 
-Details for Approach 6, including ablations, robustness, explainability and manipulation tests, are in
+Details for Approach 1 (options A/B/C, RQ2) are in [`approach1/README.md`](approach1/README.md). Details for Approach 6, including ablations, robustness, explainability and manipulation tests, are in
 [`approach6/README.md`](approach6/README.md).
 
 **Extra-credit experiment (description of the student's query).** Tried inside Approach 6: seven features comparing

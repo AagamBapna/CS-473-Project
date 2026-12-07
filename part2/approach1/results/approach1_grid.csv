@@ -1,0 +1,168 @@
+option,setting,rmse,mae,pearson,under,over
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=r map=isotonic,19.5752,15.0489,0.4139,99,75
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=r map=isotonic,19.5999,15.1289,0.4111,95,79
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=sum map=isotonic,19.6078,15.1850,0.4136,96,78
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=r map=isotonic,19.6319,15.1418,0.4077,99,75
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=sum map=isotonic,19.6531,15.2404,0.4070,98,76
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=sum map=isotonic,19.7223,15.2185,0.4011,98,76
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=log map=isotonic,19.7610,15.1523,0.3938,101,73
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=log map=isotonic,19.7742,14.9817,0.3927,100,74
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=log map=isotonic,19.7977,14.9144,0.3895,100,74
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=log map=isotonic,19.9252,15.3028,0.3744,101,73
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=log map=isotonic,19.9606,15.2660,0.3701,101,73
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=log map=isotonic,19.9942,15.1452,0.3694,101,73
+A,engine=apted norm=log map=isotonic (not exported),20.1090,15.6605,0.3518,99,75
+A,engine=apted norm=sum map=isotonic (not exported),20.1824,15.6922,0.3606,98,76
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=sum map=linear,20.3379,15.7725,0.3221,100,74
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=sum map=linear,20.5116,15.8830,0.2985,100,74
+A,engine=apted norm=sum map=linear (not exported),20.5254,15.7396,0.3065,101,73
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=sum map=linear,20.6419,15.9032,0.2800,101,73
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=sum map=linear,20.6909,16.0072,0.2720,99,75
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=sum map=linear,20.7234,15.9683,0.2677,100,74
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=sum map=linear,20.8089,16.0446,0.2541,100,74
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=r map=isotonic,20.8689,15.6761,0.3266,95,79
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=r map=isotonic,20.9229,15.5928,0.3200,99,75
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=r map=isotonic,20.9904,15.7366,0.3135,99,75
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=log map=linear,20.9906,15.8699,0.2165,99,75
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=log map=linear,21.0405,15.9026,0.2079,99,75
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=log map=linear,21.0706,15.9435,0.1999,99,75
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=sum map=isotonic,21.0795,15.8050,0.3077,98,76
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=log map=linear,21.0960,15.9550,0.1960,98,76
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=log map=linear,21.1047,15.9490,0.1966,99,75
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=log map=linear,21.1331,15.9777,0.1902,99,75
+A,engine=apted norm=log map=linear (not exported),21.1940,16.0089,0.1842,99,75
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=sum map=isotonic,21.6692,16.3008,0.2817,96,78
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=sum map=isotonic,22.1249,16.5632,0.2594,99,75
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=r map=linear,22.9619,16.9967,-0.0441,101,73
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=r map=linear,22.9987,17.0349,-0.0532,102,72
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=r map=linear,23.0243,17.0548,-0.0597,102,72
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=r map=linear,23.0284,17.0711,-0.0622,103,71
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=r map=linear,23.0481,17.0769,-0.0643,103,71
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=r map=linear,23.0685,17.0996,-0.0689,104,70
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=sum map=none,27.9994,20.9168,0.3329,46,128
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=sum map=none,28.1366,21.2408,0.3229,43,130
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=sum map=none,28.2305,20.8606,0.3657,47,127
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=sum map=none,28.2847,21.2662,0.3467,43,130
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=sum map=none,28.3974,21.6801,0.3115,40,134
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=sum map=none,28.5328,21.7916,0.3252,40,134
+A,engine=sqlglot.diff root_match=True w_mov=0.0 norm=r map=none,33.6560,23.1544,0.3636,68,105
+A,engine=sqlglot.diff root_match=False w_mov=0.0 norm=r map=none,33.7447,23.2563,0.3723,70,103
+A,engine=sqlglot.diff root_match=True w_mov=0.5 norm=r map=none,33.7728,23.0338,0.3754,74,98
+A,engine=sqlglot.diff root_match=False w_mov=0.5 norm=r map=none,34.0054,23.3536,0.3936,77,95
+A,engine=sqlglot.diff root_match=True w_mov=1.0 norm=r map=none,34.1967,23.1728,0.3818,78,94
+A,engine=sqlglot.diff root_match=False w_mov=1.0 norm=r map=none,34.6291,23.7961,0.4062,81,91
+B,root_match=True scheme=type docs=r w_mov=0.5 norm=sum map=isotonic,19.3633,14.7534,0.4353,96,78
+B,root_match=True scheme=type docs=qr w_mov=0.5 norm=sum map=isotonic,19.4185,14.7644,0.4311,94,80
+B,root_match=True scheme=mix docs=qr w_mov=0.5 norm=sum map=isotonic,19.4489,14.8130,0.4280,91,83
+B,root_match=True scheme=type docs=r w_mov=1.0 norm=sum map=isotonic,19.4490,14.8372,0.4285,96,77
+B,root_match=True scheme=type docs=qr w_mov=0.0 norm=sum map=isotonic,19.4522,14.8625,0.4280,94,80
+B,root_match=True scheme=mix docs=r w_mov=1.0 norm=sum map=isotonic,19.4526,14.8247,0.4279,95,77
+B,root_match=True scheme=type docs=r w_mov=0.0 norm=sum map=isotonic,19.4739,14.9268,0.4265,93,81
+B,root_match=True scheme=mix docs=qr w_mov=1.0 norm=sum map=isotonic,19.4838,14.8253,0.4262,94,78
+B,root_match=True scheme=type docs=qr w_mov=1.0 norm=sum map=isotonic,19.5004,14.8811,0.4240,96,77
+B,root_match=True scheme=mix docs=r w_mov=0.5 norm=sum map=isotonic,19.5268,14.8540,0.4209,91,83
+B,root_match=True scheme=full docs=r w_mov=1.0 norm=sum map=isotonic,19.5388,14.8732,0.4216,96,78
+B,root_match=True scheme=mix docs=r w_mov=0.0 norm=sum map=isotonic,19.5635,15.0820,0.4182,94,80
+B,root_match=True scheme=full docs=r w_mov=0.5 norm=sum map=isotonic,19.5718,15.0055,0.4168,94,80
+B,root_match=True scheme=full docs=qr w_mov=0.5 norm=sum map=isotonic,19.5739,15.0127,0.4163,93,81
+B,root_match=True scheme=mix docs=qr w_mov=0.0 norm=sum map=isotonic,19.5741,15.0901,0.4173,94,80
+B,root_match=True scheme=full docs=r w_mov=0.0 norm=sum map=isotonic,19.5905,15.1011,0.4130,96,78
+B,root_match=True scheme=full docs=qr w_mov=0.0 norm=sum map=isotonic,19.5910,15.1125,0.4137,94,80
+B,root_match=True scheme=full docs=qr w_mov=1.0 norm=sum map=isotonic,19.5984,14.8912,0.4172,95,79
+B,root_match=True scheme=type docs=r w_mov=0.0 norm=none map=isotonic,19.9720,14.9044,0.3693,101,73
+B,root_match=True scheme=type docs=qr w_mov=0.0 norm=none map=isotonic,20.0191,14.9307,0.3647,101,73
+B,root_match=True scheme=type docs=qr w_mov=0.5 norm=none map=isotonic,20.0240,15.0052,0.3635,102,72
+B,root_match=True scheme=type docs=r w_mov=0.5 norm=none map=isotonic,20.0477,14.9925,0.3606,102,72
+B,root_match=True scheme=mix docs=r w_mov=1.0 norm=none map=isotonic,20.0516,15.0822,0.3631,98,76
+B,root_match=True scheme=type docs=r w_mov=1.0 norm=none map=isotonic,20.0918,14.9631,0.3566,103,71
+B,root_match=True scheme=mix docs=r w_mov=0.0 norm=none map=isotonic,20.0930,15.1718,0.3579,101,73
+B,root_match=True scheme=mix docs=qr w_mov=0.5 norm=none map=isotonic,20.0983,15.1459,0.3566,98,76
+B,root_match=True scheme=full docs=qr w_mov=1.0 norm=none map=isotonic,20.1008,15.1606,0.3549,100,74
+B,root_match=True scheme=mix docs=qr w_mov=0.0 norm=none map=isotonic,20.1049,15.2115,0.3565,103,71
+B,root_match=True scheme=mix docs=qr w_mov=1.0 norm=none map=isotonic,20.1053,15.0900,0.3579,97,77
+B,root_match=True scheme=mix docs=r w_mov=0.5 norm=none map=isotonic,20.1094,15.1839,0.3559,99,75
+B,root_match=True scheme=type docs=qr w_mov=1.0 norm=none map=isotonic,20.1183,14.9534,0.3541,103,69
+B,root_match=True scheme=full docs=r w_mov=1.0 norm=none map=isotonic,20.1235,15.2148,0.3529,102,72
+B,root_match=True scheme=full docs=qr w_mov=0.5 norm=none map=isotonic,20.2330,15.3398,0.3410,102,72
+B,root_match=True scheme=full docs=r w_mov=0.5 norm=none map=isotonic,20.2463,15.4117,0.3381,102,72
+B,root_match=True scheme=full docs=qr w_mov=0.0 norm=none map=isotonic,20.2552,15.5386,0.3361,100,74
+B,root_match=True scheme=full docs=r w_mov=0.0 norm=none map=isotonic,20.3042,15.4912,0.3304,103,71
+B,root_match=True scheme=type docs=qr w_mov=1.0 norm=sum map=linear,20.4035,15.6841,0.3137,100,74
+B,root_match=True scheme=type docs=r w_mov=1.0 norm=sum map=linear,20.4091,15.6925,0.3129,100,74
+B,root_match=True scheme=type docs=qr w_mov=0.5 norm=sum map=linear,20.5027,15.7625,0.3001,100,74
+B,root_match=True scheme=type docs=r w_mov=0.5 norm=sum map=linear,20.5094,15.7709,0.2991,100,74
+B,root_match=True scheme=mix docs=qr w_mov=1.0 norm=sum map=linear,20.5366,15.7865,0.2952,101,73
+B,root_match=True scheme=mix docs=r w_mov=1.0 norm=sum map=linear,20.5419,15.7926,0.2944,101,73
+B,root_match=True scheme=type docs=qr w_mov=0.0 norm=sum map=linear,20.6084,15.8408,0.2849,100,74
+B,root_match=True scheme=type docs=r w_mov=0.0 norm=sum map=linear,20.6161,15.8492,0.2836,101,73
+B,root_match=True scheme=full docs=qr w_mov=1.0 norm=sum map=linear,20.6213,15.8519,0.2829,101,73
+B,root_match=True scheme=mix docs=qr w_mov=0.5 norm=sum map=linear,20.6250,15.8580,0.2823,101,73
+B,root_match=True scheme=full docs=r w_mov=1.0 norm=sum map=linear,20.6274,15.8576,0.2818,101,73
+B,root_match=True scheme=mix docs=r w_mov=0.5 norm=sum map=linear,20.6326,15.8645,0.2811,101,73
+B,root_match=True scheme=full docs=qr w_mov=0.5 norm=sum map=linear,20.7032,15.9183,0.2704,101,73
+B,root_match=True scheme=full docs=r w_mov=0.5 norm=sum map=linear,20.7123,15.9244,0.2688,101,73
+B,root_match=True scheme=mix docs=qr w_mov=0.0 norm=sum map=linear,20.7192,15.9334,0.2679,101,73
+B,root_match=True scheme=mix docs=r w_mov=0.0 norm=sum map=linear,20.7291,15.9431,0.2662,101,73
+B,root_match=True scheme=full docs=qr w_mov=0.0 norm=sum map=linear,20.7913,15.9928,0.2562,101,73
+B,root_match=True scheme=full docs=r w_mov=0.0 norm=sum map=linear,20.8031,16.0029,0.2541,101,73
+B,root_match=True scheme=type docs=qr w_mov=1.0 norm=none map=linear,20.8854,15.6759,0.2347,101,73
+B,root_match=True scheme=type docs=r w_mov=1.0 norm=none map=linear,20.8909,15.6860,0.2336,101,73
+B,root_match=True scheme=type docs=qr w_mov=0.5 norm=none map=linear,20.9029,15.6691,0.2322,101,73
+B,root_match=True scheme=type docs=r w_mov=0.5 norm=none map=linear,20.9082,15.6792,0.2311,101,73
+B,root_match=True scheme=type docs=qr w_mov=0.0 norm=none map=linear,20.9336,15.6685,0.2276,100,74
+B,root_match=True scheme=type docs=r w_mov=0.0 norm=none map=linear,20.9381,15.6767,0.2267,100,74
+B,root_match=True scheme=mix docs=qr w_mov=1.0 norm=none map=linear,20.9920,15.8268,0.2144,102,72
+B,root_match=True scheme=mix docs=r w_mov=1.0 norm=none map=linear,20.9974,15.8355,0.2131,101,73
+B,root_match=True scheme=mix docs=qr w_mov=0.5 norm=none map=linear,21.0096,15.8160,0.2119,102,72
+B,root_match=True scheme=mix docs=r w_mov=0.5 norm=none map=linear,21.0149,15.8254,0.2105,102,72
+B,root_match=True scheme=mix docs=qr w_mov=0.0 norm=none map=linear,21.0420,15.8285,0.2070,101,73
+B,root_match=True scheme=mix docs=r w_mov=0.0 norm=none map=linear,21.0465,15.8363,0.2058,101,73
+B,root_match=True scheme=full docs=qr w_mov=1.0 norm=none map=linear,21.0564,15.9258,0.2012,101,73
+B,root_match=True scheme=full docs=r w_mov=1.0 norm=none map=linear,21.0620,15.9336,0.1996,101,73
+B,root_match=True scheme=full docs=qr w_mov=0.5 norm=none map=linear,21.0736,15.9143,0.1987,102,72
+B,root_match=True scheme=full docs=r w_mov=0.5 norm=none map=linear,21.0792,15.9233,0.1971,102,72
+B,root_match=True scheme=full docs=qr w_mov=0.0 norm=none map=linear,21.1067,15.9305,0.1936,99,75
+B,root_match=True scheme=full docs=r w_mov=0.0 norm=none map=linear,21.1113,15.9393,0.1922,100,74
+C,root_match=True nested=True denom=q idf=None docs=r lam=10.0,17.3008,13.7725,0.5920,98,76
+C,root_match=True nested=True denom=q idf=type docs=r lam=10.0,17.3212,13.7608,0.5910,97,77
+C,root_match=True nested=True denom=q idf=None docs=r lam=3.0,17.3651,13.7988,0.5883,98,76
+C,root_match=True nested=True denom=q idf=type docs=r lam=3.0,17.3749,13.7970,0.5883,97,77
+C,root_match=True nested=True denom=q idf=type docs=r lam=1.0,17.4029,13.8164,0.5869,96,78
+C,root_match=True nested=True denom=q idf=None docs=r lam=1.0,17.4104,13.8382,0.5858,99,75
+C,root_match=True nested=True denom=q idf=mix docs=r lam=10.0,17.4841,13.8497,0.5816,96,78
+C,root_match=True nested=False denom=sum idf=mix docs=r lam=3.0,17.5346,13.7207,0.5773,94,80
+C,root_match=True nested=False denom=sum idf=mix docs=r lam=1.0,17.5499,13.7512,0.5762,96,78
+C,root_match=True nested=False denom=sum idf=mix docs=r lam=10.0,17.5751,13.6948,0.5761,93,81
+C,root_match=True nested=True denom=q idf=mix docs=r lam=3.0,17.6127,13.9337,0.5755,97,77
+C,root_match=True nested=False denom=sum idf=type docs=r lam=3.0,17.6149,13.7624,0.5720,94,80
+C,root_match=True nested=False denom=sum idf=type docs=r lam=1.0,17.6268,13.8167,0.5710,95,79
+C,root_match=True nested=False denom=sum idf=type docs=r lam=10.0,17.6485,13.7343,0.5709,92,82
+C,root_match=True nested=True denom=sum idf=type docs=r lam=10.0,17.6655,13.9487,0.5700,90,84
+C,root_match=True nested=True denom=sum idf=None docs=r lam=3.0,17.6801,14.0023,0.5674,92,82
+C,root_match=True nested=True denom=q idf=mix docs=r lam=1.0,17.6819,13.9856,0.5724,97,77
+C,root_match=True nested=True denom=sum idf=type docs=r lam=3.0,17.6936,13.8802,0.5663,92,82
+C,root_match=True nested=True denom=sum idf=mix docs=r lam=10.0,17.6947,13.9417,0.5682,91,83
+C,root_match=True nested=True denom=sum idf=mix docs=r lam=3.0,17.6986,13.8487,0.5659,91,83
+C,root_match=True nested=True denom=sum idf=None docs=r lam=1.0,17.7149,14.0336,0.5647,96,78
+C,root_match=True nested=True denom=sum idf=None docs=r lam=10.0,17.7197,14.1143,0.5672,94,80
+C,root_match=True nested=False denom=q idf=type docs=r lam=10.0,17.7245,13.8627,0.5663,96,78
+C,root_match=True nested=False denom=q idf=mix docs=r lam=10.0,17.7385,13.9013,0.5662,98,76
+C,root_match=True nested=False denom=q idf=type docs=r lam=3.0,17.7522,13.8899,0.5655,98,76
+C,root_match=True nested=True denom=sum idf=mix docs=r lam=1.0,17.7606,13.8600,0.5617,93,81
+C,root_match=True nested=False denom=q idf=type docs=r lam=1.0,17.7639,13.9018,0.5651,97,77
+C,root_match=True nested=True denom=sum idf=type docs=r lam=1.0,17.7711,13.9488,0.5609,97,77
+C,root_match=True nested=False denom=sum idf=None docs=r lam=1.0,17.7897,13.9378,0.5599,99,75
+C,root_match=True nested=False denom=sum idf=None docs=r lam=3.0,17.7945,13.8881,0.5599,97,77
+C,root_match=True nested=False denom=q idf=mix docs=r lam=3.0,17.8073,13.9467,0.5636,97,77
+C,root_match=True nested=False denom=q idf=mix docs=r lam=1.0,17.8367,13.9628,0.5625,97,77
+C,root_match=True nested=False denom=sum idf=None docs=r lam=10.0,17.8665,13.9294,0.5565,93,81
+C,root_match=True nested=False denom=q idf=None docs=r lam=10.0,17.8927,13.9951,0.5536,99,75
+C,root_match=True nested=False denom=q idf=None docs=r lam=3.0,17.9191,14.0456,0.5526,99,75
+C,root_match=True nested=False denom=q idf=None docs=r lam=1.0,17.9340,14.0653,0.5519,96,78
+C,categories=role x (missing/extra/changed) log-counts lam=3.0 (not exported),19.7541,14.9804,0.3927,98,76
+C,categories=role x (missing/extra/changed) log-counts lam=1.0 (not exported),19.7701,15.0422,0.3959,99,75
+C,categories=role x (missing/extra/changed) log-counts lam=10.0 (not exported),19.9208,15.1168,0.3727,99,75
+C,categories=clause x (missing/extra/changed) log-counts lam=10.0 (not exported),20.1818,15.7177,0.3423,98,76
+C,categories=clause x (missing/extra/changed) log-counts lam=3.0 (not exported),20.2192,15.7021,0.3456,98,76
+C,categories=clause x (missing/extra/changed) log-counts lam=1.0 (not exported),20.3213,15.7424,0.3410,97,77
+ref,always predict the mean training grade,21.6548,16.5642,-0.1778,104,70
