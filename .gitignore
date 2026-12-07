@@ -25,3 +25,4 @@ credentials.py
 
 # Build outputs
 *.zip
+part2/approach4/embeddings_cache/

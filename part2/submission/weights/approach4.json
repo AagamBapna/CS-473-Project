@@ -1,0 +1,20 @@
+{
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "asset_key": "minilm",
+  "preprocess": "strip, rstrip(';'), collapse whitespace",
+  "normalize_embeddings": true,
+  "max_seq_length": 256,
+  "calibrator": {
+    "kind": "linear",
+    "intercept": -98.31713104248047,
+    "slope": 180.29061889648438
+  },
+  "y_mean": 73.07758620689656,
+  "cv": {
+    "RMSE": 18.98234207221449,
+    "MAE": 14.963398198971802,
+    "Pearson": 0.4678528598632654,
+    "Underpredictions": 97,
+    "Overpredictions": 77
+  }
+}
